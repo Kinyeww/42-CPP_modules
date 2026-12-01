@@ -63,6 +63,6 @@ int	Bureaucrat::getGrade() const
 
 std::ostream	&operator<<(std::ostream &o, const Bureaucrat &a)
 {
-	o << a.getName() << " has grade " << a.getGrade();
+	o << a.getName() << ", bureaucrat grade " << a.getGrade();
 	return o;
 }
