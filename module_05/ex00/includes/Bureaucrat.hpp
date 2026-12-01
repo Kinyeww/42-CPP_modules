@@ -3,6 +3,7 @@
 
 #include <string>
 #include <exception>
+#include <ostream>
 
 class	Bureaucrat
 {

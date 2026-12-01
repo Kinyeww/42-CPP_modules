@@ -17,6 +17,15 @@ int	main(void)
 			std::cout << members[i] << ' ' << e.what() << '\n';
 		}
 	}
-	std::cout << "finished loop" << '\n';
+	//test increment grade to invalid grade
+	try
+	{
+		Bureaucrat b ("test", 1);
+		b.upGrade();
+	}
+	catch(const std::exception& e)
+	{
+		std::cout << e.what() << '\n';
+	}	
 	return (0);
 }
