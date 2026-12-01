@@ -1,6 +1,10 @@
 #include "Bureaucrat.hpp"
 #include <iostream>
 
+Bureaucrat::Bureaucrat() : _name("Unknown"), _grade(150)
+{
+}
+
 Bureaucrat::Bureaucrat(const std::string &name, int grade) : _name(name), _grade(grade)
 {
 	if (_grade < 1)
