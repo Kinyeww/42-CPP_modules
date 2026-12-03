@@ -1,4 +1,4 @@
-NAME = Bureaucrat
+NAME = Form_Bureaucrat
 CPP = c++
 CPPFLAGS = -Wall -Wextra -Werror -std=c++98 -I./includes
 SRCS = srcs/main.cpp srcs/Bureaucrat.cpp

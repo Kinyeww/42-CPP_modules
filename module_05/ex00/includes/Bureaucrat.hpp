@@ -4,6 +4,7 @@
 #include <string>
 #include <exception>
 #include <ostream>
+#include "Form.hpp"
 
 class	Bureaucrat
 {
@@ -30,7 +31,6 @@ class	Bureaucrat
 		int			getGrade() const;
 		void		upGrade();
 		void		downGrade();
-
 };
 
 std::ostream	&operator<<(std::ostream &o, const Bureaucrat &a);
