@@ -28,10 +28,13 @@ class Form
 			public:
 				const char* what() const throw();	
 		};
-		std::string	getFormName();
-		int			getSignGrade();
-		int			getExecuteGrade();
-		void		beSigned(Bureaucrat &b);
+		std::string	getFormName() const;
+		std::string	getSignStatus() const;
+		int			getSignGrade() const;
+		int			getExecuteGrade() const;
+		void		beSigned(const Bureaucrat &b);
 };
+
+std::ostream	&operator<<(std::ostream &o, const Form &f);
 
 # endif

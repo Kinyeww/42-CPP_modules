@@ -19,15 +19,17 @@ int	main(void)
 		}
 	}
 	std::cout << "next\n";
+	Form		testForm("eval sheet", 1, 1);
 	try
 	{
-		Form		testForm("eval sheet", 1, 1);
 		Bureaucrat	b("kinyew", 1);
+		std::cout << testForm << '\n';
 		b.signForm(testForm);
 	}
 	catch(const std::exception& e)
 	{
 		std::cout << e.what() << '\n';
-	}		
+	}
+	std::cout << testForm << '\n';
 	return (0);
 }

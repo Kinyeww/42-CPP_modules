@@ -37,26 +37,43 @@ const char* Form::GradeTooLowException::what() const throw()
 	return "Grade is too low!";
 }
 
-std::string	Form::getFormName()
+std::string	Form::getFormName() const
 {
 	return (this->_name);
 }
 
-int	Form::getSignGrade()
+std::string	Form::getSignStatus() const
+{
+	if (this->_signed)
+		return ("true");
+	else
+		return ("false");
+}
+
+int	Form::getSignGrade() const
 {
 	return (this->_gradeToSign);
 }
 
-int	Form::getExecuteGrade()
+int	Form::getExecuteGrade() const
 {
 	return (this->_gradeToExecute);
 }
 
-void	Form::beSigned(Bureaucrat &b)
+void	Form::beSigned(const Bureaucrat &b)
 {
 	if (b.getGrade() > _gradeToSign)
 	{
 		throw Form::GradeTooLowException();
 	}
 	_signed = true;
+}
+
+std::ostream	&operator<<(std::ostream &o, const Form &f)
+{
+	o << "Form name: " << f.getFormName() << '\n'
+	<< "Signed: " << f.getSignStatus() << '\n'
+	<< "Sign grade: " << f.getSignGrade() << '\n' 
+	<<"Execute grade: " << f.getExecuteGrade() << '\n';
+	return (o);
 }
