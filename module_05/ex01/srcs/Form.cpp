@@ -7,6 +7,10 @@ Form::Form() : _name("Unknown form"), _signed(false), _gradeToSign(150), _gradeT
 
 Form::Form(const std::string &name, int gradeToSign, int gradeToExecute) : _name(name), _signed(false),_gradeToSign(gradeToSign), _gradeToExecute(gradeToExecute)
 {
+	if (gradeToSign < 1 || gradeToExecute < 1)
+		throw GradeTooHighException();
+	else if (gradeToSign > 150 || gradeToExecute > 150)
+		throw GradeTooLowException();
 }
 
 Form::Form(const Form &other) : _name(other._name), _signed(other._signed),_gradeToSign(other._gradeToSign), _gradeToExecute(other._gradeToExecute)
@@ -63,9 +67,9 @@ int	Form::getExecuteGrade() const
 void	Form::beSigned(const Bureaucrat &b)
 {
 	if (b.getGrade() > _gradeToSign)
-	{
 		throw Form::GradeTooLowException();
-	}
+	else if (b.getGrade() < 1)
+		throw Form::GradeTooHighException();
 	_signed = true;
 }
 
