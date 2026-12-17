@@ -14,6 +14,7 @@ class AForm
 		bool				_signed;
 		const int			_gradeToSign;
 		const int			_gradeToExecute;
+		virtual	void		action() const = 0;
 	public:
 		AForm();
 		AForm(const std::string &name, int gradeToSign, int gradeToExecute);
@@ -42,7 +43,6 @@ class AForm
 		void			beSigned(const Bureaucrat &b);
 		//ex02 new member function
 		void			execute(Bureaucrat const &executor) const;
-		virtual	void	action() const = 0;
 };
 
 std::ostream	&operator<<(std::ostream &o, const AForm &f);
